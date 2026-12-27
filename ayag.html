@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kita ❤️ Pink Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ffb6c9;font-family:'Inter',sans-serif;overflow-x:hidden}
+.hidden{display:none!important}
+
+/* === BACKGROUND PINK + ANIMASI === */
+#scrap{
+  min-height:100vh;position:relative;padding:18px 14px 30px;overflow:hidden;
+  background:linear-gradient(180deg,#ff8fab 0%, #ffb6c9 35%, #ffd6e0 65%, #ffe8ee 100%);
+}
+/* Buble pink melayang */
+.buble{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);backdrop-filter:blur(4px);animation:naik 6s ease-in-out infinite}
+@keyframes naik{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.hujan-love{position:absolute;animation:jatuh 4s linear infinite;opacity:.7;pointer-events:none}
+@keyframes jatuh{from{transform:translateY(-30px) rotate(0deg);opacity:0}20%{opacity:1}to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+/* GLASS - EFEK KACA */
+.glass{
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 8px 32px rgba(255,80,130,.25), inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+/* Stiker 3D melayang */
+.stiker{position:absolute;font-size:42px;z-index:10;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));animation:melayang 3s ease-in-out infinite}
+@keyframes melayang{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.stiker-kecil{
+  position:absolute;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:10;
+  background:rgba(255,255,255,.4);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);animation:melayang 3.5s ease-in-out infinite;
+}
+
+/* POLAROID 3D GLASS */
+.polaroid-row{display:flex;gap:12px;justify-content:center;margin-top:12px;position:relative;z-index:2;perspective:1000px}
+.polaroid{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  padding:9px 9px 30px;border-radius:8px;
+  box-shadow:0 15px 30px rgba(255,0,90,.25), 0 5px 10px rgba(0,0,0,.1), inset 0 1px 0 white;
+  width:48%;max-width:220px;position:relative;transition:.35s;transform-style:preserve-3d;
+}
+.polaroid:nth-child(1){transform:rotate(-5deg)}
+.polaroid:nth-child(2){transform:rotate(4deg);margin-top:18px}
+.polaroid:hover{transform:rotate(0deg) translateY(-10px) scale(1.05) rotateX(5deg);z-index:5}
+.polaroid img{width:100%;height:210px;object-fit:cover;border-radius:4px;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.polaroid span{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-family:'Baloo 2',cursive;font-size:13px;color:#d6336c}
+
+/* PLAYER GLASS HITAM */
+.mid-row{display:flex;gap:10px;margin:16px 4px 0;align-items:flex-start;z-index:3;position:relative}
+.player{
+  background:rgba(20,20,20,.65);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.2);
+  color:white;border-radius:18px;padding:13px;flex:1;
+  box-shadow:0 15px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2);
+  transform:rotate(-1deg);transition:.3s;
+}
+.player:hover{transform:rotate(0deg) translateY(-4px)}
+.player b{font-size:13px;display:block}
+.player small{font-size:11px;opacity:.7}
+.bar{height:4px;background:rgba(255,255,255,.2);border-radius:10px;margin:10px 0;overflow:hidden}
+.bar i{display:block;width:35%;height:100%;background:linear-gradient(90deg,#ff8fab,#ff2e63);border-radius:10px}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.controls button{background:none;border:none;color:white;font-size:18px;cursor:pointer}
+.controls .play{background:white;color:#ff2e63;width:38px;height:38px;border-radius:50%;font-size:14px;box-shadow:0 5px 15px rgba(255,46,99,.5)}
+.chat{flex:0.9;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.bubble{
+  background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);
+  padding:9px 13px;border-radius:18px 18px 4px 18px;font-size:13px;font-weight:700;color:#333;
+  box-shadow:0 6px 15px rgba(255,0,90,.18);max-width:125px;text-align:right;
+  animation:melayang 3s ease-in-out infinite;
+}
+.bubble:nth-child(2){animation-delay:.4s}
+.bubble:nth-child(3){animation-delay:.8s}
+
+/* MINI POLAROID */
+.left-pols{position:relative;margin-top:16px;display:flex;gap:10px;z-index:2}
+.mini-pol{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);padding:6px 6px 22px;width:112px;border-radius:6px;box-shadow:0 10px 20px rgba(255,0,90,.2);transform:rotate(-6deg);transition:.3s}
+.mini-pol:nth-child(2){transform:rotate(4deg);margin-top:12px}
+.mini-pol:hover{transform:rotate(0) scale(1.08) translateY(-5px)}
+.mini-pol img{width:100%;height:100px;object-fit:cover;border-radius:4px}
+.mini-pol span{font-size:11px;font-family:'Baloo 2',cursive;display:block;text-align:center;margin-top:2px;color:#d6336c}
+
+/* FOTO UTAMA 3D GLASS */
+.main-wrap{position:relative;margin-top:-6px;z-index:5;text-align:center;perspective:1000px}
+.main-img{
+  width:100%;max-width:420px;height:440px;object-fit:cover;border-radius:28px;
+  border:6px solid rgba(255,255,255,.9);
+  box-shadow:0 20px 40px rgba(255,0,90,.35), 0 10px 20px rgba(0,0,0,.2), inset 0 0 0 2px rgba(255,255,255,.6);
+  transition:.4s;
+}
+.main-img:hover{transform:rotateX(4deg) rotateY(-4deg) scale(1.02)}
+.main-caption{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  background:rgba(255,255,255,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);
+  padding:9px 18px;border-radius:100px;font-family:'Baloo 2',cursive;font-weight:800;font-size:14px;color:#d6336c;
+  box-shadow:0 10px 20px rgba(255,0,90,.25);
+}
+.btn-masuk{
+  margin:20px auto 0;display:block;background:rgba(255,255,255,.35);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.7);color:#7a0030;
+  padding:16px 34px;border-radius:100px;font-family:'Baloo 2',cursive;font-weight:800;font-size:17px;cursor:pointer;
+  box-shadow:0 10px 25px rgba(255,0,90,.3), inset 0 1px 0 white;
+  transition:.2s;
+}
+.btn-masuk:active{transform:scale(.96)}
+.hint{text-align:center;font-size:12px;color:#a63a5e;margin-top:8px}
+
+/* HALAMAN 2 */
+#isi-page{background:#ffe8ee;padding:30px 18px 60px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;max-width:700px;margin:auto}
+.top-bar b{font-family:'Baloo 2',cursive;font-size:22px;color:#d6336c}
+.top-bar button{border:1px solid #ffd6e0;background:white;padding:9px 14px;border-radius:100px;cursor:pointer}
+.hero-kecil{max-width:700px;margin:25px auto;text-align:center}
+.hero-kecil h2{font-family:'Baloo 2',cursive;font-size:32px;line-height:1.1}
+.hero-kecil h2 em{color:#ff2e63}
+.hero-kecil p{color:#a63a5e;font-size:14px;margin-top:10px;line-height:1.6}
+.grid{max-width:700px;margin:22px auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;perspective:1000px}
+.card{background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:18px;overflow:hidden;box-shadow:0 12px 25px rgba(255,0,90,.15);transition:.3s}
+.card:hover{transform:translateY(-8px) rotateX(4deg)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card div{padding:12px}
+.card b{font-size:14px}
+.card p{font-size:12px;color:#999}
+.surat{max-width:700px;margin:28px auto;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:20px;line-height:1.8;font-size:14px;color:#555;box-shadow:0 12px 25px rgba(255,0,90,.15)}
+.surat h3{font-family:'Baloo 2',cursive;color:#ff2e63;font-size:21px}
+.btn-add{display:block;margin:18px auto;background:#ff2e63;color:white;border:none;padding:12px 22px;border-radius:100px;cursor:pointer;box-shadow:0 8px 20px rgba(255,46,99,.4)}
+footer{text-align:center;color:#c27a92;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<div id="scrap">
+  <!-- Buble pink melayang -->
+  <div class="buble" style="width:80px;height:80px;top:5%;left:-20px"></div>
+  <div class="buble" style="width:50px;height:50px;top:30%;right:-10px;animation-delay:1s"></div>
+  <div class="buble" style="width:110px;height:110px;top:55%;left:-30px;animation-delay:2s"></div>
+  <!-- Hujan love -->
+  <div class="hujan-love" style="left:10%;animation-delay:0s">💖</div>
+  <div class="hujan-love" style="left:45%;animation-delay:1s">💗</div>
+  <div class="hujan-love" style="left:80%;animation-delay:2s">💖</div>
+  <div class="hujan-love" style="left:65%;animation-delay:3s">✨</div>
+
+  <div class="stiker" style="top:2px;left:8px">👻</div>
+  <div class="stiker" style="top:85px;right:6px;animation-delay:.5s">🐱</div>
+  <div class="stiker-kecil" style="top:175px;left:38%">🐱</div>
+
+  <div class="polaroid-row">
+    <div class="polaroid" onclick="keIsi()"><img src="foto-kita.jpg"><span>us ♡</span></div>
+    <div class="polaroid" onclick="keIsi()"><img src="foto-kita.jpg"><span>my fav 🫶</span></div>
+  </div>
+
+  <div class="mid-row">
+    <div class="player">
+      <b>Here With Me</b><small>d4vd</small>
+      <div class="bar"><i></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;opacity:.6"><span>0:08</span><span>-3:12</span></div>
+      <div class="controls"><button>⏮</button><button class="play" onclick="playLagu()">▶</button><button>⏭</button></div>
+    </div>
+    <div class="chat">
+      <div class="bubble">in my</div>
+      <div class="bubble">you are</div>
+      <div class="bubble">i lu...</div>
+    </div>
+  </div>
+
+  <div class="left-pols">
+    <div class="mini-pol"><img src="foto-kita.jpg"><span>jalan yuk</span></div>
+    <div class="mini-pol"><img src="foto-kita.jpg"><span>kangen</span></div>
+    <div style="flex:1;text-align:right;font-family:'Baloo 2',cursive;font-weight:800;font-size:19px;line-height:1.2;padding-top:20px;transform:rotate(3deg);color:#7a0030">Kita<br>berdua<br>❤️</div>
+  </div>
+
+  <div class="main-wrap" onclick="keIsi()">
+    <img src="foto-kita.jpg" class="main-img">
+    <div class="main-caption">Kamu ❤️ Aku — Forever</div>
+  </div>
+
+  <button class="btn-masuk" onclick="keIsi()">Lihat Kenangan Kita ↓</button>
+  <div class="hint">klik foto mana aja buat masuk</div>
+</div>
+
+<div id="isi-page" class="hidden">
+  <div class="top-bar"><b>Kenangan Random ❤️</b><button onclick="keAwal()">← Balik</button></div>
+  <div class="hero-kecil">
+    <h2>Selamat Datang di<br><em>Kenangan Random</em><br>Kita Berdua.</h2>
+    <p>Ini scrapbook kecil kita. Isinya foto-foto random, cerita random, tapi semuanya tentang kita.</p>
+    <label class="btn-add" style="display:inline-block">+ Tambah Foto 📸<input type="file" id="upload" accept="image/*" multiple hidden></label>
+  </div>
+  <div class="grid" id="grid">
+    <div class="card"><img src="foto-kita.jpg"><div><b>Foto favorit kita</b><p>Momen simple tapi bahagia</p></div></div>
+    <div class="card"><img src="foto-kita.jpg"><div><b>Senyumnya</b><p>Manis banget</p></div></div>
+    <div class="card"><img src="foto-kita.jpg"><div><b>Jalan bareng</b><p>Random tapi seru</p></div></div>
+    <div class="card"><img src="foto-kita.jpg"><div><b>Kangen</b><p>Kalo kangen liat ini aja</p></div></div>
+  </div>
+  <div class="surat"><h3>Surat Kecil Buat Kamu 💌</h3>Hai, makasih ya udah mau mampir ke scrapbook kecil ini. Aku bikin ini bukan karena aku jago ngoding, tapi karena aku pengen semua kenangan kita ada tempatnya. Kalo nanti kita udah jauh, kita buka lagi web ini ya, biar inget kita pernah se-random ini.<br><br><b>— Dari aku, buat kamu ❤️</b></div>
+  <footer>Kamu ❤️ Aku — Forever<br>Kenangan Random • 2026</footer>
+</div>
+
+<script>
+function keIsi(){document.getElementById('scrap').classList.add('hidden');document.getElementById('isi-page').classList.remove('hidden');window.scrollTo(0,0)}
+function keAwal(){document.getElementById('isi-page').classList.add('hidden');document.getElementById('scrap').classList.remove('hidden');window.scrollTo(0,0)}
+function playLagu(){alert('Lagu: Here With Me - d4vd 🎵')}
+document.getElementById('upload').addEventListener('change',function(e){[...e.target.files].forEach(file=>{let r=new FileReader();r.onload=function(ev){let g=document.getElementById('grid');let d=document.createElement('div');d.className='card';d.innerHTML=`<img src="${ev.target.result}"><div><b>Momen baru</b><p>Baru ditambahin ❤️</p></div>`;g.prepend(d)};r.readAsDataURL(file)})});
+</script>
+</body>
+</html>
